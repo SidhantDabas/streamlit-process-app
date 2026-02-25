@@ -1,0 +1,11 @@
+﻿streamlit
+pandas
+numpy
+python-dateutil
+pydantic
+pyarrow
+pytest
+ruff
+black
+mypy
+types-python-dateutil

@@ -1,0 +1,8 @@
+﻿step_id,actor,action,timestamp,duration_seconds,notes,status,case_id,source_system
+S-3001,ops analyst,Validate Payload,2026-02-22T11:00:00Z,45,  trimmed note  ,completed,C-9100,OpsDesk
+S-3001,ops analyst,Review Output,2026-02-22T11:01:00Z,-5,duplicate id + negative duration,in_progress,C-9100,OpsDesk
+,Unknown Actor,Do Something,bad-timestamp,999999,,queued,C-9101,LegacyTool
+S-3003,Notifier,Send Confirmation,2026-02-22T11:03:30Z,, ,completed,C-9102,NotifySvc
+S-3004,,Route Case,2026-02-22T11:04:00Z,12,missing actor,completed,C-9103,RulesSvc
+S-3005,Rules Engine,,2026-02-22T11:05:00Z,10,missing action,completed,C-9104,RulesSvc
+S-3006,Fulfillment Agent,Create Work Item,not-a-date,18,invalid timestamp text,completed,C-9105,FulfillmentUI

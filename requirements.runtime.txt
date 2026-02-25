@@ -1,0 +1,31 @@
+﻿# Curated runtime dependencies for a smaller production image.
+# Streamlit is installed separately with --no-deps so we can omit heavy optional packages
+# (notably pyarrow, pydeck, pillow, altair) and keep the image small.
+# Tradeoff: some Streamlit features (e.g., advanced dataframe Arrow serialization, charts,
+# image rendering) may be unavailable unless those packages are added back.
+
+pandas<3
+numpy
+python-dateutil
+pydantic
+
+# Streamlit core/runtime deps (kept explicit because streamlit is installed with --no-deps)
+blinker
+cachetools<7
+click
+protobuf
+requests
+tenacity
+toml
+tornado
+typing-extensions
+watchdog
+gitpython
+packaging
+
+# Common transitive dependencies
+jinja2
+jsonschema
+narwhals
+pytz
+tzdata

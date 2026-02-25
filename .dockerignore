@@ -1,0 +1,34 @@
+﻿.git
+.gitignore
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+ENV/
+.streamlit/secrets.toml
+build/
+dist/
+*.egg-info/
+*.log
+.coverage
+htmlcov/
+.vscode/
+.idea/
+
+# App source not needed in Docker build context
+# (tests, local scripts, and sample inputs are excluded to reduce context size)
+tests/
+scripts/
+sample_data/
+
+# Local tooling/docs not needed by runtime image
+azure.yaml
+*.md
+pyproject.toml

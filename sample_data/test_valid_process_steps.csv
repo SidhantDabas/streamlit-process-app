@@ -1,0 +1,7 @@
+﻿step_id,actor,action,timestamp,duration_seconds,notes,status,case_id,source_system
+S-2001,IntakeBot,Receive request,2026-02-22T10:00:00Z,8,Inbound request captured,queued,C-9001,Portal
+S-2002,Ops Analyst,Validate payload,2026-02-22T10:01:15Z,72,All mandatory fields present,completed,C-9001,OpsDesk
+S-2003,Rules Engine,Route case,2026-02-22T10:02:30Z,4,Routed to standard lane,completed,C-9001,RulesSvc
+S-2004,Fulfillment Agent,Create work item,2026-02-22T10:03:05Z,38,Work item created successfully,completed,C-9001,FulfillmentUI
+S-2005,QA Reviewer,Review output,2026-02-22T10:04:12Z,55,Spot check passed,completed,C-9001,QATool
+S-2006,Notifier,Send confirmation,2026-02-22T10:05:20Z,6,Email confirmation sent,completed,C-9001,NotifySvc
