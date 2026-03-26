@@ -1,0 +1,49 @@
+name: Trigger auto deployment for process-app-demo
+
+# When this action will be executed
+on:
+  # Automatically trigger it when detected changes in repo
+  push:
+    branches: 
+      [ main ]
+    paths:
+    - '**'
+    - '.github/workflows/process-app-demo-AutoDeployTrigger-3de4620e-4047-4f37-9b6e-28e3ca4b5316.yml'
+
+  # Allow manual trigger 
+  workflow_dispatch:      
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    permissions: 
+      id-token: write #This is required for requesting the OIDC JWT Token
+      contents: read #Required when GH token is used to authenticate with private repo
+
+    steps:
+      - name: Checkout to the branch
+        uses: actions/checkout@v2
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.PROCESSAPPDEMO_AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.PROCESSAPPDEMO_AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.PROCESSAPPDEMO_AZURE_SUBSCRIPTION_ID }}
+
+      - name: Build and push container image to registry
+        uses: azure/container-apps-deploy-action@v2
+        with:
+          appSourcePath: ${{ github.workspace }}
+          _dockerfilePathKey_: _dockerfilePath_
+          _targetLabelKey_: _targetLabel_
+          registryUrl: mockstreamlitapp.azurecr.io
+          registryUsername: ${{ secrets.PROCESSAPPDEMO_REGISTRY_USERNAME }}
+          registryPassword: ${{ secrets.PROCESSAPPDEMO_REGISTRY_PASSWORD }}
+          containerAppName: process-app-demo
+          resourceGroup: rg-process-demo
+          imageToBuild: mockstreamlitapp.azurecr.io/process-app-demo:${{ github.sha }}
+          _buildArgumentsKey_: |
+            _buildArgumentsValues_
+
+
